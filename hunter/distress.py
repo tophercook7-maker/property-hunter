@@ -14,7 +14,7 @@ from .db import jdump
 
 # Owner-name patterns that legitimately change how a deal is approached.
 OWNER_PATTERNS = [
-    (r"\bESTATE\b|\bHEIRS?\b|\bDECEASED\b|\bDECD\b", "estate_owner",
+    (r"(?<!REAL )\bESTATE\b(?! (?:INVEST|HOLD|GROUP|PARTNER|PROPERT|DEVELOP|SERVICE|SOLUTION|VENTURE|CO\b|CORP|LLC|INC|LTD|LP\b))|\bHEIRS?\b|\bDECEASED\b|\bDECD\b", "estate_owner",
      "Owner of record looks like an estate or heirs",
      "Estates often want to sell and often have title work to finish first.",
      "MEDIUM"),
